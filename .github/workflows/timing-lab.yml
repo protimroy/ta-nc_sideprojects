@@ -23,3 +23,9 @@ jobs:
       - run: python -m unittest discover -s problem2 -v
       - run: python problem2/acceptance.py
       - run: python demo/smoke.py
+      - name: Export verified native-renderer sample for portfolio
+        run: |
+          node problem1/demo_sample.mjs > /tmp/timing-lab-sample.png
+          printf 'TIMING_SAMPLE_PNG='
+          base64 -w0 /tmp/timing-lab-sample.png
+          printf '\n'
