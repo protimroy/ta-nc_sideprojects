@@ -1,0 +1,20 @@
+name: DDR2 simulator tests
+on:
+  push:
+    branches: [finish/ddr2-simulator]
+    paths:
+      - 'problem2/**'
+      - '.github/workflows/ddr2-simulator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s problem2 -v
