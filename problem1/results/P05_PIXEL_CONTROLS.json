@@ -1,0 +1,101 @@
+[
+  {
+    "name": "identity",
+    "comparable": true,
+    "threshold": 16,
+    "full": {
+      "pixels": 655200,
+      "changed": 0,
+      "changedFraction": 0,
+      "mae": 0,
+      "foregroundIoU": 1,
+      "foregroundChangedFraction": 0
+    },
+    "exact": true,
+    "withinThreshold": true,
+    "regions": []
+  },
+  {
+    "name": "bus-label patch",
+    "comparable": true,
+    "threshold": 16,
+    "full": {
+      "pixels": 655200,
+      "changed": 88,
+      "changedFraction": 0.0001343101343101343,
+      "mae": 0.016555250305250305,
+      "foregroundIoU": 0.9989318448073875,
+      "foregroundChangedFraction": 0.0015160912411274206
+    },
+    "exact": false,
+    "withinThreshold": false,
+    "regions": [
+      {
+        "type": "wave-cell",
+        "row": 11,
+        "cycle": 1,
+        "pixels": 1200,
+        "changed": 88,
+        "changedFraction": 0.07333333333333333,
+        "mae": 9.039166666666667,
+        "foregroundIoU": 0.7898305084745763,
+        "foregroundChangedFraction": 0.2983050847457627
+      }
+    ]
+  },
+  {
+    "name": "wave rail patch",
+    "comparable": true,
+    "threshold": 16,
+    "full": {
+      "pixels": 655200,
+      "changed": 34,
+      "changedFraction": 0.00005189255189255189,
+      "mae": 0.013223443223443224,
+      "foregroundIoU": 0.9994140052739525,
+      "foregroundChangedFraction": 0.0005859947260474656
+    },
+    "exact": false,
+    "withinThreshold": false,
+    "regions": [
+      {
+        "type": "wave-cell",
+        "row": 2,
+        "cycle": 1,
+        "pixels": 1200,
+        "changed": 34,
+        "changedFraction": 0.028333333333333332,
+        "mae": 7.22,
+        "foregroundIoU": 0.7424242424242424,
+        "foregroundChangedFraction": 0.25757575757575757
+      }
+    ]
+  },
+  {
+    "name": "signal-name patch",
+    "comparable": true,
+    "threshold": 16,
+    "full": {
+      "pixels": 655200,
+      "changed": 95,
+      "changedFraction": 0.000144993894993895,
+      "mae": 0.012892246642246643,
+      "foregroundIoU": 0.9986217827240464,
+      "foregroundChangedFraction": 0.0016366330151948456
+    },
+    "exact": false,
+    "withinThreshold": false,
+    "regions": [
+      {
+        "type": "name",
+        "row": 1,
+        "pixels": 6000,
+        "changed": 95,
+        "changedFraction": 0.015833333333333335,
+        "mae": 1.4078333333333333,
+        "foregroundIoU": 0.9062133645955451,
+        "foregroundChangedFraction": 0.11137162954279015
+      }
+    ]
+  }
+]
