@@ -1,0 +1,398 @@
+{
+  "purpose": "Legacy smoke/development only; not an independent final benchmark",
+  "source_commit": "b63a1ebe95e76652f96ed8c1702e6c5598372f6e",
+  "algorithm": "Group by exact Verilog blob, assert unique image and label across groups; sort source SHA ascending; select lowest numeric index per group; partition 22/5/5.",
+  "path_base": "problem1/",
+  "splits": {
+    "train": [
+      {
+        "source_blob": "0112824c1709d7997e99b15eb796e36a81a6d891",
+        "label_blob": "f1e11df156c82d73df8dd6423ea0b537e7f7e91f",
+        "image_blob": "794a52fdc3cf292eb6a1077bf961197377bf50f7",
+        "index": 66,
+        "source": "wavedrom_dataset/verilog_modules/87.v",
+        "label": "wavedrom_dataset/wavedrom/66.json",
+        "image": "wavedrom_dataset/timing_diagrams/66.png",
+        "duplicate_indices": [
+          97
+        ]
+      },
+      {
+        "source_blob": "0c003638c973535382f03b080b9d4f0c6785f6db",
+        "label_blob": "2d22df0fe8a16e9ed14becd89909f055804a4f0d",
+        "image_blob": "31858da3af685205bfa642ca03e2bfa8b5b5e63d",
+        "index": 7,
+        "source": "wavedrom_dataset/verilog_modules/84.v",
+        "label": "wavedrom_dataset/wavedrom/7.json",
+        "image": "wavedrom_dataset/timing_diagrams/7.png",
+        "duplicate_indices": [
+          18,
+          29,
+          33
+        ]
+      },
+      {
+        "source_blob": "0ec8be9e6e080051f65f55282630387e632ace64",
+        "label_blob": "4fdb9421bea4b2d07fb38d6a3add6e3336cc20d7",
+        "image_blob": "43bab9d2172c1b09fa1804fb3eb0dd891a581d2d",
+        "index": 22,
+        "source": "wavedrom_dataset/verilog_modules/20.v",
+        "label": "wavedrom_dataset/wavedrom/22.json",
+        "image": "wavedrom_dataset/timing_diagrams/22.png",
+        "duplicate_indices": [
+          42,
+          44,
+          82
+        ]
+      },
+      {
+        "source_blob": "10778ab2b07126408c2e2f222dec214122239e74",
+        "label_blob": "e44dcffae18494af4954dcee9490df8559dba218",
+        "image_blob": "1bcace1ee28e997a2b5f50cd7cf03e71a96e55cc",
+        "index": 72,
+        "source": "wavedrom_dataset/verilog_modules/1.v",
+        "label": "wavedrom_dataset/wavedrom/72.json",
+        "image": "wavedrom_dataset/timing_diagrams/72.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "116ed6a215801034ff1260f8613946009d92e969",
+        "label_blob": "b6587c74d30d1fef5557a7002a88e50e94eb928e",
+        "image_blob": "2ba7cfa5402f300979d05e09fc1d940f937056dc",
+        "index": 78,
+        "source": "wavedrom_dataset/verilog_modules/6.v",
+        "label": "wavedrom_dataset/wavedrom/78.json",
+        "image": "wavedrom_dataset/timing_diagrams/78.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "18d7529e6729e51cb88813ec4f3b906fee462077",
+        "label_blob": "3459b337abc4c54e10430bc992029ad94bf20720",
+        "image_blob": "23ac18119a2960b1b22eedeb6bb9237bb153435c",
+        "index": 1,
+        "source": "wavedrom_dataset/verilog_modules/26.v",
+        "label": "wavedrom_dataset/wavedrom/1.json",
+        "image": "wavedrom_dataset/timing_diagrams/1.png",
+        "duplicate_indices": [
+          5,
+          83
+        ]
+      },
+      {
+        "source_blob": "22dbed82e486d224a1c3a3daee16b3a099025aa0",
+        "label_blob": "60d341c450df3f1ad7db32a33b8086a136ffbaba",
+        "image_blob": "7f6ae5f308246a63981101d5f3b3f151dec8d217",
+        "index": 73,
+        "source": "wavedrom_dataset/verilog_modules/33.v",
+        "label": "wavedrom_dataset/wavedrom/73.json",
+        "image": "wavedrom_dataset/timing_diagrams/73.png",
+        "duplicate_indices": [
+          81
+        ]
+      },
+      {
+        "source_blob": "29101c0c35e6f29c2e45bcb946a96827f96af94c",
+        "label_blob": "197eb9862f9583e9bf79a7b5304ca0ddda291283",
+        "image_blob": "d1ac3935e4859681becca50e07d4d19df62a3e45",
+        "index": 55,
+        "source": "wavedrom_dataset/verilog_modules/56.v",
+        "label": "wavedrom_dataset/wavedrom/55.json",
+        "image": "wavedrom_dataset/timing_diagrams/55.png",
+        "duplicate_indices": [
+          60
+        ]
+      },
+      {
+        "source_blob": "444027ff6ea078ec8202ea999568d62cef44d611",
+        "label_blob": "642ee4b8c515fd2733b9a96649adff7fb13001d0",
+        "image_blob": "f5512a35b7ff8d4155345128341f154be733daff",
+        "index": 89,
+        "source": "wavedrom_dataset/verilog_modules/48.v",
+        "label": "wavedrom_dataset/wavedrom/89.json",
+        "image": "wavedrom_dataset/timing_diagrams/89.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "4c5ed3fc9ad5860f7e46fdf757e422d96e2b25f8",
+        "label_blob": "a0080a94f7118b1964c33fa2977f2c9cdd78c656",
+        "image_blob": "dfa4d5e5514d4a1f7fca8a68d2be6933ea7aceba",
+        "index": 53,
+        "source": "wavedrom_dataset/verilog_modules/92.v",
+        "label": "wavedrom_dataset/wavedrom/53.json",
+        "image": "wavedrom_dataset/timing_diagrams/53.png",
+        "duplicate_indices": [
+          59,
+          98
+        ]
+      },
+      {
+        "source_blob": "5111dc5d23b9b51f7d244a647e98a1f46ffea016",
+        "label_blob": "dcb36b37f0d8903c37d550c74ce93bfc125d0899",
+        "image_blob": "33c18d484f5038621230d119582136f832d0b25a",
+        "index": 90,
+        "source": "wavedrom_dataset/verilog_modules/0.v",
+        "label": "wavedrom_dataset/wavedrom/90.json",
+        "image": "wavedrom_dataset/timing_diagrams/90.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "652ef96635e7099c2707ef83f6801df4c8b6dd57",
+        "label_blob": "4b01fecd5b0fd8128ec94fc143262f528213d4eb",
+        "image_blob": "2b2e393826953d19574acfd16d77fd546277d103",
+        "index": 56,
+        "source": "wavedrom_dataset/verilog_modules/52.v",
+        "label": "wavedrom_dataset/wavedrom/56.json",
+        "image": "wavedrom_dataset/timing_diagrams/56.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "7c2d0c3f56dbb02664d112d2ec14d73835e56cac",
+        "label_blob": "0742280e1b028babf39f727617688f9586a2f4d3",
+        "image_blob": "2f2696ffb052bbb46b4525b87c4337b7ddec59eb",
+        "index": 24,
+        "source": "wavedrom_dataset/verilog_modules/43.v",
+        "label": "wavedrom_dataset/wavedrom/24.json",
+        "image": "wavedrom_dataset/timing_diagrams/24.png",
+        "duplicate_indices": [
+          54,
+          57,
+          58
+        ]
+      },
+      {
+        "source_blob": "86158ccdbdef39b60bdd5c8b65dcd7dfd4e9a454",
+        "label_blob": "e4637ba760d9d6f946fc9a803636a9d51f5387b2",
+        "image_blob": "168b9f42c6e1567f8128c0b19087770836e09a1b",
+        "index": 27,
+        "source": "wavedrom_dataset/verilog_modules/14.v",
+        "label": "wavedrom_dataset/wavedrom/27.json",
+        "image": "wavedrom_dataset/timing_diagrams/27.png",
+        "duplicate_indices": [
+          67,
+          70
+        ]
+      },
+      {
+        "source_blob": "86b3c4321a1aa1bda3ef3be5f1f3e17833ceabb4",
+        "label_blob": "8671eeb4158ae7b080c2d7626c2188164b2b3bea",
+        "image_blob": "f2275f89d2180ffda6fa0de6931be1ed01fba9f3",
+        "index": 26,
+        "source": "wavedrom_dataset/verilog_modules/66.v",
+        "label": "wavedrom_dataset/wavedrom/26.json",
+        "image": "wavedrom_dataset/timing_diagrams/26.png",
+        "duplicate_indices": [
+          38,
+          92
+        ]
+      },
+      {
+        "source_blob": "8874c877f6636b96cdf60891f3a7a9c3ee3b998b",
+        "label_blob": "eec12aab70b63aa8fb262cba8e7dbf09c977021a",
+        "image_blob": "f7de81e6a1cb83827d4b35dde1cee995c5591a2d",
+        "index": 10,
+        "source": "wavedrom_dataset/verilog_modules/24.v",
+        "label": "wavedrom_dataset/wavedrom/10.json",
+        "image": "wavedrom_dataset/timing_diagrams/10.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "8cc8859331cb598902f36fe2e2123fdd33d43089",
+        "label_blob": "905fcffed889b82181e31d20ca9d480a0a3282ac",
+        "image_blob": "6147b493a077859bbe555a2323d1ebaa3b967ebf",
+        "index": 19,
+        "source": "wavedrom_dataset/verilog_modules/79.v",
+        "label": "wavedrom_dataset/wavedrom/19.json",
+        "image": "wavedrom_dataset/timing_diagrams/19.png",
+        "duplicate_indices": [
+          50,
+          68,
+          75
+        ]
+      },
+      {
+        "source_blob": "8d19a13b4ada2a472b3e80bd77f2a952738fec95",
+        "label_blob": "2782c928db9f49201a98f9fe6095bfc98d337047",
+        "image_blob": "193a6a1db17384b95f08ad767d351cc1cb6e9788",
+        "index": 11,
+        "source": "wavedrom_dataset/verilog_modules/59.v",
+        "label": "wavedrom_dataset/wavedrom/11.json",
+        "image": "wavedrom_dataset/timing_diagrams/11.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "a2ce8dd882dca2b425da08122cb29bce4f08e7d8",
+        "label_blob": "502cdc1245230b2c6388d3c2be0a065272edee4a",
+        "image_blob": "8a84a4f5dd3a7d5a04268923ef680f8c920de1c4",
+        "index": 8,
+        "source": "wavedrom_dataset/verilog_modules/37.v",
+        "label": "wavedrom_dataset/wavedrom/8.json",
+        "image": "wavedrom_dataset/timing_diagrams/8.png",
+        "duplicate_indices": [
+          12,
+          13,
+          61
+        ]
+      },
+      {
+        "source_blob": "aeaeeffb808dfed483e8f1e56fdc12825b4a6afb",
+        "label_blob": "e18f106b1e3666cdd46c864f9684050e585ef7e9",
+        "image_blob": "c86c6326a34b8e1e56f77847f2acfd417f374db9",
+        "index": 23,
+        "source": "wavedrom_dataset/verilog_modules/25.v",
+        "label": "wavedrom_dataset/wavedrom/23.json",
+        "image": "wavedrom_dataset/timing_diagrams/23.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "b47d6a28923139f1f712ca39039087cbbdd6e0e8",
+        "label_blob": "a2a8ae1ae7d1ffce94ffae8543eb13d7cb951080",
+        "image_blob": "c725e3684e7383640642829039161c16fc81c59f",
+        "index": 64,
+        "source": "wavedrom_dataset/verilog_modules/64.v",
+        "label": "wavedrom_dataset/wavedrom/64.json",
+        "image": "wavedrom_dataset/timing_diagrams/64.png",
+        "duplicate_indices": [
+          77,
+          95
+        ]
+      },
+      {
+        "source_blob": "b858c3988642283a9e29d39938ecadf78fc75259",
+        "label_blob": "a990cecb38abc7f8ada82ff382d5b2e2765e936a",
+        "image_blob": "5178e8eeeead1b7728b8857a7f21c34f33d479b1",
+        "index": 52,
+        "source": "wavedrom_dataset/verilog_modules/2.v",
+        "label": "wavedrom_dataset/wavedrom/52.json",
+        "image": "wavedrom_dataset/timing_diagrams/52.png",
+        "duplicate_indices": [
+          71,
+          79,
+          94
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "source_blob": "cbc7cb63452723ca8a978d4d708782b7f0d79a0f",
+        "label_blob": "94443c9c8465881702e0187a20c3a9103fbbeba0",
+        "image_blob": "aaa4d134860146090c15d14a89eaa5774257199b",
+        "index": 21,
+        "source": "wavedrom_dataset/verilog_modules/97.v",
+        "label": "wavedrom_dataset/wavedrom/21.json",
+        "image": "wavedrom_dataset/timing_diagrams/21.png",
+        "duplicate_indices": [
+          93,
+          99
+        ]
+      },
+      {
+        "source_blob": "d03d66866488f933d6062d05933ee861e7d65d43",
+        "label_blob": "36b3a7d22085cefc7c49f01d89a11411ff51a7b3",
+        "image_blob": "55e289f9f9b6075f02903cd5ca9a9a8c4fa26386",
+        "index": 76,
+        "source": "wavedrom_dataset/verilog_modules/9.v",
+        "label": "wavedrom_dataset/wavedrom/76.json",
+        "image": "wavedrom_dataset/timing_diagrams/76.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "d2b1873566a279c75eccc462a473bb2894622afa",
+        "label_blob": "38e465289f1d0c3cf08cf51c7c92c694e87392f8",
+        "image_blob": "a002c46aa0e4e92ec3109c9ec69cd9826181d65b",
+        "index": 31,
+        "source": "wavedrom_dataset/verilog_modules/46.v",
+        "label": "wavedrom_dataset/wavedrom/31.json",
+        "image": "wavedrom_dataset/timing_diagrams/31.png",
+        "duplicate_indices": [
+          36,
+          86
+        ]
+      },
+      {
+        "source_blob": "d71e7d35387f98660451d37d28e86e68aa0c873a",
+        "label_blob": "07983ba0089692f7f2c28adaa953978ff47ea0d3",
+        "image_blob": "b95b900aba8e58698fe2296a8ab1519c086332a5",
+        "index": 62,
+        "source": "wavedrom_dataset/verilog_modules/54.v",
+        "label": "wavedrom_dataset/wavedrom/62.json",
+        "image": "wavedrom_dataset/timing_diagrams/62.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "e484d507159ce55c2f807d4a36272e2b255595e2",
+        "label_blob": "55b6c59a2fdacc6cd49cb3bd8283710142eed9c2",
+        "image_blob": "b6ef3bcd70eb13e929d44ed7cb5b7d2c1cce7edb",
+        "index": 63,
+        "source": "wavedrom_dataset/verilog_modules/69.v",
+        "label": "wavedrom_dataset/wavedrom/63.json",
+        "image": "wavedrom_dataset/timing_diagrams/63.png",
+        "duplicate_indices": [
+          65,
+          74
+        ]
+      }
+    ],
+    "test": [
+      {
+        "source_blob": "e68d37ab5160faa7a44c5a6d15c72cbf22ddbb55",
+        "label_blob": "09390712fe3ff8ab0b741b9f9bf61d4c716da12b",
+        "image_blob": "fea5638150902c6621aecc1fb0117d000ac52a6e",
+        "index": 14,
+        "source": "wavedrom_dataset/verilog_modules/62.v",
+        "label": "wavedrom_dataset/wavedrom/14.json",
+        "image": "wavedrom_dataset/timing_diagrams/14.png",
+        "duplicate_indices": [
+          45,
+          87
+        ]
+      },
+      {
+        "source_blob": "f69f064d05b1c3172ff978bb3884b701e8099efe",
+        "label_blob": "f9281a99707edfecd65d9c6a3ddad37f2bea446d",
+        "image_blob": "328af759b7ae6d84c0874b87e02e86ea71a14cc2",
+        "index": 88,
+        "source": "wavedrom_dataset/verilog_modules/18.v",
+        "label": "wavedrom_dataset/wavedrom/88.json",
+        "image": "wavedrom_dataset/timing_diagrams/88.png",
+        "duplicate_indices": [
+          96
+        ]
+      },
+      {
+        "source_blob": "f85e0bad1638a431a455a14fe3ab6594dd6ce9e1",
+        "label_blob": "b14699ccf484dc11ebc85f4c2b8e786aff9c9800",
+        "image_blob": "dd2b287c9df2ba2a49b35c32c5005e1bbf28d44f",
+        "index": 91,
+        "source": "wavedrom_dataset/verilog_modules/95.v",
+        "label": "wavedrom_dataset/wavedrom/91.json",
+        "image": "wavedrom_dataset/timing_diagrams/91.png",
+        "duplicate_indices": []
+      },
+      {
+        "source_blob": "f8625dc2e1e6ad6ff627ed5e1a0d4ff223063b44",
+        "label_blob": "9e029b56fc88c9a619b0730a2d89bc5a8611c725",
+        "image_blob": "325ef06c5b4130f816b95e275a0949256a4d4353",
+        "index": 3,
+        "source": "wavedrom_dataset/verilog_modules/72.v",
+        "label": "wavedrom_dataset/wavedrom/3.json",
+        "image": "wavedrom_dataset/timing_diagrams/3.png",
+        "duplicate_indices": [
+          84
+        ]
+      },
+      {
+        "source_blob": "fdebf0989f58e32b0c40db74d555a67e2a3c11c1",
+        "label_blob": "bbea6ee604b590f12c42fbd73c7e99dbe0873e6a",
+        "image_blob": "655bcce7fd7a61f7bea46efa61564a7cc79393f7",
+        "index": 35,
+        "source": "wavedrom_dataset/verilog_modules/38.v",
+        "label": "wavedrom_dataset/wavedrom/35.json",
+        "image": "wavedrom_dataset/timing_diagrams/35.png",
+        "duplicate_indices": [
+          80,
+          85
+        ]
+      }
+    ]
+  }
+}
