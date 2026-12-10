@@ -55,9 +55,9 @@ export async function refine(initial,measure,{budget=48,propose=localEdits}={}){
     if(!q.length||evaluated>=budget)continue;
     const c=await test(q.shift());
     if(c&&c.m.full.mae<winner.m.full.mae)winner=c;
-    if(winner.m.exact)break;
+    if(winner!==best)break;
    }
-   if(winner.m.exact)break;
+   if(winner!==best)break;
   }
   if(winner===best)break;
   trace.push({from:best.m.full.mae,to:winner.m.full.mae});best=winner;accepted++;
