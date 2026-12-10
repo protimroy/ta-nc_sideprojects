@@ -1,5 +1,13 @@
 # Timing Lab — two verified engineering solutions
 
+## Attribution
+
+**Original problem formulations:** Thomas Dybdahl Ahle (Normal Computing), who published the two challenges in [thomasnormal/projects — projects.md](https://github.com/thomasnormal/projects/blob/main/projects.md).
+
+**Solutions, implementations, experiments and technical write-up:** Protim Roy, with AI-assisted development, in the Timing Lab project. All reported benchmark results are from this contribution, not from Thomas Ahle or Normal Computing. No affiliation, review or endorsement of the solutions is implied.
+
+[Upstream contribution (PR #1)](https://github.com/thomasnormal/projects/pull/1) · [Interactive portfolio](https://www.protimroy.com/timing-lab/).
+
 ## Executive summary
 
 The assignment asks for (1) a program that inverts WaveDrom timing diagrams, and (2) a Python program that simulates a specified DDR2 memory device from its datasheet. Both are primarily inverse/forward execution problems rather than tasks that require a learned runtime. We use deterministic geometry and renderer verification in P1, and datasheet-derived state machines and event scheduling in P2.
