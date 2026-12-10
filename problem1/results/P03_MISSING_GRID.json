@@ -1,0 +1,27 @@
+[
+  {
+    "seed": 1001,
+    "rejected": true,
+    "error": "Error: grid absent"
+  },
+  {
+    "seed": 1002,
+    "rejected": true,
+    "error": "Error: grid absent"
+  },
+  {
+    "seed": 1003,
+    "rejected": true,
+    "error": "Error: grid absent"
+  },
+  {
+    "seed": 1004,
+    "rejected": true,
+    "error": "Error: grid absent"
+  },
+  {
+    "seed": 1005,
+    "rejected": true,
+    "error": "Error: grid absent"
+  }
+]

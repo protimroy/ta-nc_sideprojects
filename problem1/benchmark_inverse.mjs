@@ -1,0 +1,40 @@
+// Controlled, independently seeded same-renderer benchmark; no legacy labels.
+// npm run benchmark -- 100
+import { writeFileSync } from "node:fs";
+import { render, invert } from "./invert.mjs";
+const n=Number(process.argv[2]??100);
+if(!Number.isInteger(n)||n<1||n>100)throw Error("1–100 cases");
+function fixture(seed){
+ let state=seed>>>0;
+ const rng=max=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return (state>>>8)%max};
+ const cycles=8+rng(9),rows=3+rng(3);
+ const roots=["clk","ready","valid","reset","addr","data","req","ack","flag","busy"];
+ const signal=[];
+ for(let j=0;j<rows;j++){
+  let name=roots[(j+seed)%roots.length]+"_"+j;
+  let wave="x",data=[],last="x",bus=j===rows-1;
+  for(let k=1;k<cycles;k++){
+   if(bus){if(k===1||rng(3)===0){wave+="=";data.push("0123456789ABCDEF"[rng(16)]+"0123456789ABCDEF"[rng(16)]);}else wave+=".";}
+   else {let next=String(rng(2));wave+=next===last?".":next;last=next;}
+  }
+  signal.push({name,wave,data});
+ }
+ return {signal,config:{hscale:1}};
+}
+const canonical=d=>JSON.stringify({signal:d.signal.map(r=>({name:r.name,wave:r.wave,data:r.data})),config:{hscale:d.config.hscale}});
+const results=[];
+for(let i=0;i<n;i++){
+ const seed=90001+i,target=fixture(seed);
+ let record={seed};
+ try{
+  const image=await render(target),result=await invert(image,{budget:48});
+  record={seed,status:result.status,initialExact:!!result.initial&&canonical(result.initial)===canonical(target),exact:!!result.code&&canonical(result.code)===canonical(target),evaluated:result.evaluated,elapsedMs:result.elapsedMs,warnings:result.warnings,error:result.error,reference:target,prediction:result.code};
+ }catch(e){record={seed,status:"error",exact:false,error:String(e)}}
+ results.push(record);
+ console.log(JSON.stringify({seed,status:record.status,exact:record.exact,initialExact:record.initialExact,elapsedMs:record.elapsedMs,error:record.error}));
+}
+const summary={n,exact:results.filter(r=>r.exact).length,initialExact:results.filter(r=>r.initialExact).length,pixelMatched:results.filter(r=>r.status==="pixel_match_candidate").length,falsePixelMatch:results.filter(r=>r.status==="pixel_match_candidate"&&!r.exact).length,statuses:{}};
+for(const r of results)summary.statuses[r.status]=(summary.statuses[r.status]??0)+1;
+writeFileSync("benchmark_results.json",JSON.stringify({summary,results},null,2)+"\n");
+console.log(JSON.stringify(summary));
+if(summary.exact/n<0.95 || summary.falsePixelMatch!==0 || summary.pixelMatched/n<0.95)process.exitCode=1;

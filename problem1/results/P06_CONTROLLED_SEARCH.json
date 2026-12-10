@@ -1,0 +1,86 @@
+[
+  {
+    "name": "sig0",
+    "bus": "B8",
+    "late": false,
+    "changedPixels": 0,
+    "mae": 0
+  },
+  {
+    "name": "sig0",
+    "bus": "38",
+    "late": false,
+    "changedPixels": 155,
+    "mae": 0.449
+  },
+  {
+    "name": "sig0",
+    "bus": "88",
+    "late": false,
+    "changedPixels": 158,
+    "mae": 0.4490416666666667
+  },
+  {
+    "name": "sigO",
+    "bus": "B8",
+    "late": false,
+    "changedPixels": 276,
+    "mae": 0.7281944444444445
+  },
+  {
+    "name": "sigO",
+    "bus": "38",
+    "late": false,
+    "changedPixels": 431,
+    "mae": 1.1771944444444444
+  },
+  {
+    "name": "sigO",
+    "bus": "88",
+    "late": false,
+    "changedPixels": 434,
+    "mae": 1.177236111111111
+  },
+  {
+    "name": "sig0",
+    "bus": "B8",
+    "late": true,
+    "changedPixels": 250,
+    "mae": 2.119
+  },
+  {
+    "name": "sig0",
+    "bus": "38",
+    "late": true,
+    "changedPixels": 405,
+    "mae": 2.568
+  },
+  {
+    "name": "sig0",
+    "bus": "88",
+    "late": true,
+    "changedPixels": 408,
+    "mae": 2.568041666666667
+  },
+  {
+    "name": "sigO",
+    "bus": "B8",
+    "late": true,
+    "changedPixels": 526,
+    "mae": 2.8471944444444444
+  },
+  {
+    "name": "sigO",
+    "bus": "38",
+    "late": true,
+    "changedPixels": 681,
+    "mae": 3.2961944444444446
+  },
+  {
+    "name": "sigO",
+    "bus": "88",
+    "late": true,
+    "changedPixels": 684,
+    "mae": 3.296236111111111
+  }
+]
