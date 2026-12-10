@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "unique": 32,
+    "scales": {
+      "1": 7,
+      "2": 5,
+      "3": 4,
+      "4": 1,
+      "5": 1,
+      "6": 5,
+      "7": 5,
+      "8": 3,
+      "24": 1
+    },
+    "risks": 1925,
+    "maxNameWidth": 434
+  },
+  "results": [
+    {
+      "image": "wavedrom_dataset/timing_diagrams/11.png",
+      "recommendedHscale": 7,
+      "estimatedNameRegionWidth": 326,
+      "overflowRiskCount": 84
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/10.png",
+      "recommendedHscale": 3,
+      "estimatedNameRegionWidth": 272,
+      "overflowRiskCount": 82
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/8.png",
+      "recommendedHscale": 6,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 129
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/7.png",
+      "recommendedHscale": 2,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 39
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/3.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 299,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/1.png",
+      "recommendedHscale": 8,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 86
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/21.png",
+      "recommendedHscale": 2,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 35
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/23.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 263,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/24.png",
+      "recommendedHscale": 3,
+      "estimatedNameRegionWidth": 299,
+      "overflowRiskCount": 39
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/14.png",
+      "recommendedHscale": 5,
+      "estimatedNameRegionWidth": 272,
+      "overflowRiskCount": 81
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/19.png",
+      "recommendedHscale": 8,
+      "estimatedNameRegionWidth": 353,
+      "overflowRiskCount": 90
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/26.png",
+      "recommendedHscale": 3,
+      "estimatedNameRegionWidth": 326,
+      "overflowRiskCount": 78
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/27.png",
+      "recommendedHscale": 7,
+      "estimatedNameRegionWidth": 317,
+      "overflowRiskCount": 123
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/22.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 263,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/31.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 326,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/35.png",
+      "recommendedHscale": 6,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 126
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/52.png",
+      "recommendedHscale": 6,
+      "estimatedNameRegionWidth": 299,
+      "overflowRiskCount": 82
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/53.png",
+      "recommendedHscale": 2,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 35
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/55.png",
+      "recommendedHscale": 2,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 39
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/63.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 263,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/64.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 317,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/62.png",
+      "recommendedHscale": 4,
+      "estimatedNameRegionWidth": 344,
+      "overflowRiskCount": 78
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/66.png",
+      "recommendedHscale": 24,
+      "estimatedNameRegionWidth": 398,
+      "overflowRiskCount": 106
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/56.png",
+      "recommendedHscale": 7,
+      "estimatedNameRegionWidth": 335,
+      "overflowRiskCount": 91
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/72.png",
+      "recommendedHscale": 1,
+      "estimatedNameRegionWidth": 299,
+      "overflowRiskCount": 0
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/76.png",
+      "recommendedHscale": 7,
+      "estimatedNameRegionWidth": 335,
+      "overflowRiskCount": 84
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/73.png",
+      "recommendedHscale": 8,
+      "estimatedNameRegionWidth": 281,
+      "overflowRiskCount": 86
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/78.png",
+      "recommendedHscale": 3,
+      "estimatedNameRegionWidth": 434,
+      "overflowRiskCount": 75
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/88.png",
+      "recommendedHscale": 7,
+      "estimatedNameRegionWidth": 290,
+      "overflowRiskCount": 100
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/90.png",
+      "recommendedHscale": 2,
+      "estimatedNameRegionWidth": 272,
+      "overflowRiskCount": 35
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/89.png",
+      "recommendedHscale": 6,
+      "estimatedNameRegionWidth": 344,
+      "overflowRiskCount": 40
+    },
+    {
+      "image": "wavedrom_dataset/timing_diagrams/91.png",
+      "recommendedHscale": 6,
+      "estimatedNameRegionWidth": 326,
+      "overflowRiskCount": 82
+    }
+  ],
+  "assumptions": {
+    "cellWidth": 40,
+    "charWidth": 9,
+    "busPadding": 20,
+    "namePadding": 20
+  }
+}

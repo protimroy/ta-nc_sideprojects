@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { assemble, refine } from "./inversion_core.mjs";
+const initial={signal:[{name:"sigO",wave:"x01.",data:[]},{name:"bus",wave:"x=..",data:["88"]}],config:{hscale:1}};
+const measure=async d=>{let n=d.signal[0].name==="sig0"?0:1,b=d.signal[1].data[0]==="B8"?0:1;return {comparable:true,full:{mae:n+b},exact:n+b===0,regions:[...(n?[{type:"name",row:0}]:[]),...(b?[{type:"wave-cell",row:1,cycle:2}]:[])]}};
+const a=assemble({layout:{cellWidth:40,rowHeight:30},signal:[{wave:"x=.."}]},[{name:"bus",data:["B8"]}]);
+assert.equal(a.signal[0].data[0],"B8");assert.equal(a.config.hscale,1);
+const r=await refine(initial,measure,{budget:48});
+assert.equal(r.status,"pixel_match_candidate");assert.equal(r.accepted,2);assert.equal(r.code.signal[0].name,"sig0");assert.equal(r.code.signal[1].data[0],"B8");
+assert.ok(r.trace.every(x=>x.to<x.from));assert.equal(initial.signal[0].name,"sigO");assert.equal(initial.signal[1].data[0],"88");
+const q=await refine(initial,measure,{budget:1});assert.equal(q.evaluated,1);assert.equal(q.status,"unverified");
+assert.equal((await refine(initial,async()=>({comparable:false}))).status,"initial_not_comparable");
+assert.equal((await refine(initial,async()=>({comparable:true,full:{mae:1},exact:false,regions:[]}))).status,"unverified");
+const yes=await refine(r.code,measure);assert.equal(yes.evaluated,1);assert.equal(yes.status,"pixel_match_candidate");
+assert.throws(()=>assemble({layout:{cellWidth:40,rowHeight:30},signal:[{wave:"x=.."}]},[{name:"bus",data:[]}]));
+console.log(JSON.stringify({checks:9,passed:9,evaluated:r.evaluated,accepted:r.accepted,trace:r.trace}));

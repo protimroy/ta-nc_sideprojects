@@ -1,0 +1,31 @@
+name: Integrated Timing Lab
+on:
+  push:
+    branches: [release/interactive-demos]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-liberation
+      - run: npm --prefix problem1 install --no-audit --no-fund
+      - run: npm --prefix problem1 test
+      - run: python -m unittest discover -s problem2 -v
+      - run: python problem2/acceptance.py
+      - run: python demo/smoke.py
+      - name: Export verified native-renderer sample for portfolio
+        run: |
+          node problem1/demo_sample.mjs > /tmp/timing-lab-sample.png
+          printf 'TIMING_SAMPLE_PNG='
+          base64 -w0 /tmp/timing-lab-sample.png
+          printf '\n'
