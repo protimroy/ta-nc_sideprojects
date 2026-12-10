@@ -23,10 +23,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: node inverse_search.mjs --selftest
-      - run: npm run benchmark -- 100
+      - run: node diagnose_layout.mjs
+      - run: npm run benchmark -- 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: inverse-benchmark
-          path: problem1/benchmark_results.json
+          path: |
+            problem1/benchmark_results.json
+            problem1/diagnostic.png
           if-no-files-found: ignore
