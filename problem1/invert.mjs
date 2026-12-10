@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { dynamicGeometry } from "./dynamic_geometry.mjs";
 import { comparePixels } from "./pixel_verify.mjs";
 import { assemble, refine } from "./inversion_core.mjs";
+import { expandText } from "./text_search.mjs";
 
 const MAX_PIXELS=16_000_000;
 async function raster(input){
@@ -73,7 +74,7 @@ function fieldError(ref,candidate,l,field){
  return sum;
 }
 async function selectText(reference,initial,l,fields){
- let code=structuredClone(initial),evaluated=0;const audit=[];
+ let code=structuredClone(initial),evaluated=0,expanded=0;const audit=[];const expansionBudget=1600;
  for(const field of fields){
   const get=d=>field.kind==="name"?d.signal[field.row].name:d.signal[field.row].data[field.index];
   const set=(d,v)=>{if(field.kind==="name")d.signal[field.row].name=v;else d.signal[field.row].data[field.index]=v;};
@@ -84,9 +85,18 @@ async function selectText(reference,initial,l,fields){
     if(score<best){winner=value;best=score;}
    }catch(e){scores.push({value,error:String(e)});}
   }
-  set(code,winner);audit.push({...field,selected:winner,scores});
+  const ocrWinner=winner,ocrScore=best;
+  let expansion=null;
+  if(best>0&&expanded<expansionBudget){
+   expansion=await expandText(winner,field.kind,async value=>{
+    const candidate=structuredClone(code);set(candidate,value);
+    return fieldError(reference,await render(candidate),l,field);
+   },{budget:Math.min(field.kind==="data"?320:640,expansionBudget-expanded),initialScore:best});
+   expanded+=expansion.evaluated;winner=expansion.value;best=expansion.score;
+  }
+  set(code,winner);audit.push({...field,ocrWinner,ocrScore,selected:winner,selectedScore:best,scores,expansion});
  }
- return {code,evaluated,audit};
+ return {code,evaluated,expanded,audit};
 }
 export async function invert(reference,{budget=48,textCandidates=null}={}){
  const started=performance.now();
@@ -116,7 +126,7 @@ export async function invert(reference,{budget=48,textCandidates=null}={}){
  const measure=async doc=>comparePixels(reference,await render(doc),l,{threshold:0});
  const selection=await selectText(reference,initial,l,fields);
  const result=await refine(selection.code,measure,{budget});
- return {...result,initial,selected:selection.code,textAudit:selection.audit,textEvaluated:selection.evaluated,layout:l,warnings,elapsedMs:Math.round(performance.now()-started)};
+ return {...result,initial,selected:selection.code,textAudit:selection.audit,textEvaluated:selection.evaluated,expandedEvaluations:selection.expanded,layout:l,warnings,elapsedMs:Math.round(performance.now()-started)};
 }
 if(process.argv[1]&&process.argv[1].endsWith("/invert.mjs")){
  const [path,out,candidatesPath]=process.argv.slice(2);
