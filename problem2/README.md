@@ -36,3 +36,36 @@ must be audited against the exact speed-grade tables before use.
 Acceptance: all supported commands and pin mappings tested, data transfers
 and timing violations verified against independent expected traces, limitations
 explicit. No claim of full-device fidelity until all required modes verified.
+
+## Running the simulator
+
+Python 3.12, standard library only. From the repository root:
+
+    python -m unittest discover -s problem2 -v
+    python problem2/simulator.py --initialized problem2/fixtures/write_read.jsonl
+
+For cold start, omit --initialized and supply every half-cycle from stable
+power and clock. Input is one JSON object per 2.5 ns half-cycle, keyed by
+physical ball (E8=CK, F8=CK#, F2=CKE, G8=CS#). Clock must alternate,
+beginning with a rising edge. DQ/DQS omitted or null means host releases
+the pin. Output includes device-driven DQ/DQS, sample time, phase, sleep
+state; null means high impedance, "X" uninitialized data. Failures emit
+a JSON error and exit nonzero. This is not a resolved electrical bus.
+
+The reference trace demonstrates ACT, WRITE A/5/F/0, READ, and device
+outputs on half-cycles 24–27. See VALIDATION.md for trace provenance.
+
+## Current scope and exclusions
+
+D00–D03b passed 40 unit tests on Actions run 48476808588.
+CLI and literal trace tests added subsequently; see latest CI for results.
+Conservative digital subset: fixed 5 ns clock, AL=0, CL3/4, BL4/8,
+default extended mode with differential DQS, no ODT. Only nominal
+half-cycle strobe samples, no sub-cycle setup/hold, electrical power
+ramp, termination, analog OCD, voltage or retention decay. Sleep
+requires continuous clock samples; entry during ongoing operations and
+burst interruption/overlap are not supported. Cold startup implements a
+strict documented sequence, not all legal variants. Refresh scheduling
+debt and maximum timing bounds are not comprehensively enforced.
+Independent external HDL/hardware equivalence is not established.
+Do not use as a DDR2 compliance oracle.
