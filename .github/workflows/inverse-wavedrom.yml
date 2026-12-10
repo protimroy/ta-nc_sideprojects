@@ -22,9 +22,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-liberation
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: node test_text_search.mjs
       - run: node inverse_search.mjs --selftest
       - run: node run_dynamic_geometry.mjs --selftest
-      - name: Diagnose OCR hypotheses and aligned field ranking
+      - name: Diagnose bounded renderer-driven text expansion
         run: node diagnose_layout.mjs
       - run: npm run benchmark -- 3
       - uses: actions/upload-artifact@v4
