@@ -28,12 +28,13 @@ for(let i=0;i<n;i++){
  let record={seed};
  try{
   const image=await render(target),result=await invert(image,{budget:48});
-  record={seed,status:result.status,initialExact:!!result.initial&&canonical(result.initial)===canonical(target),exact:!!result.code&&canonical(result.code)===canonical(target),evaluated:result.evaluated,elapsedMs:result.elapsedMs,warnings:result.warnings,reference:target,prediction:result.code};
+  record={seed,status:result.status,initialExact:!!result.initial&&canonical(result.initial)===canonical(target),exact:!!result.code&&canonical(result.code)===canonical(target),evaluated:result.evaluated,elapsedMs:result.elapsedMs,warnings:result.warnings,error:result.error,reference:target,prediction:result.code};
  }catch(e){record={seed,status:"error",exact:false,error:String(e)}}
  results.push(record);
- console.log(JSON.stringify({seed,status:record.status,exact:record.exact,initialExact:record.initialExact,elapsedMs:record.elapsedMs}));
+ console.log(JSON.stringify({seed,status:record.status,exact:record.exact,initialExact:record.initialExact,elapsedMs:record.elapsedMs,error:record.error}));
 }
 const summary={n,exact:results.filter(r=>r.exact).length,initialExact:results.filter(r=>r.initialExact).length,pixelMatched:results.filter(r=>r.status==="pixel_match_candidate").length,falsePixelMatch:results.filter(r=>r.status==="pixel_match_candidate"&&!r.exact).length,statuses:{}};
 for(const r of results)summary.statuses[r.status]=(summary.statuses[r.status]??0)+1;
 writeFileSync("benchmark_results.json",JSON.stringify({summary,results},null,2)+"\n");
 console.log(JSON.stringify(summary));
+if(summary.exact/n<0.95 || summary.falsePixelMatch!==0 || summary.pixelMatched/n<0.95)process.exitCode=1;
