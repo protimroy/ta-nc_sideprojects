@@ -23,6 +23,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: node inverse_search.mjs --selftest
+      - run: node run_dynamic_geometry.mjs --selftest
       - run: node diagnose_layout.mjs
       - run: npm run benchmark -- 3
       - uses: actions/upload-artifact@v4
