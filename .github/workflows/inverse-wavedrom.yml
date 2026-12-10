@@ -10,7 +10,7 @@ permissions:
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: problem1
@@ -27,11 +27,12 @@ jobs:
       - run: node run_dynamic_geometry.mjs --selftest
       - name: Diagnose joint identifier correction
         run: node diagnose_layout.mjs
-      - run: npm run benchmark -- 3
+      - name: P09 frozen 100-case evaluation
+        run: npm run benchmark -- 100 91001
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: inverse-benchmark
+          name: inverse-p09-frozen-benchmark
           path: |
             problem1/benchmark_results.json
             problem1/diagnostic.png
