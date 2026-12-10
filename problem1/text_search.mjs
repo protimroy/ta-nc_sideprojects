@@ -19,6 +19,13 @@ export function* hypotheses(value,kind){
   for(const a of HEX){const s=add(a);if(s)yield s;for(const b of HEX){const t=add(a+b);if(t)yield t;}}
   return;
  }
+ // Joint edits at identifier punctuation boundaries avoid single-edit local minima.
+ // Generic punctuation + digit pairs, independent of any benchmark vocabulary.
+ if(kind==="name")for(let i=0;i+1<value.length;i++)if("_.:-[]".includes(value[i])){
+  for(const sep of "_.:-")for(const digit of "0123456789"){
+   const s=add(value.slice(0,i)+sep+digit+value.slice(i+2));if(s)yield s;
+  }
+ }
  // Interleave positions so a truncated search is not confined to a prefix.
  for(const c of alpha)for(let i=0;i<value.length;i++){
   const s=add(value.slice(0,i)+c+value.slice(i+1));if(s)yield s;
