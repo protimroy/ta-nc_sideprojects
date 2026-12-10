@@ -18,3 +18,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s problem2 -v
+      - name: Replay actual pin-level simulator CLI
+        run: |
+          python problem2/simulator.py --initialized problem2/fixtures/write_read.jsonl | tee trace_output.jsonl
+          python -c 'import json; rows=[json.loads(s) for s in open("trace_output.jsonl")]; assert len(rows)==29; assert [sum(r["pins"][p]<<i for i,p in enumerate(("C8","C2","D7","D3"))) for r in rows[24:28]]==[10,5,15,0]'
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pin-trace-output
+          path: trace_output.jsonl
