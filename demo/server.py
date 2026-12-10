@@ -33,6 +33,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(obj).encode(),status)
     def do_GET(self):
         if self.path=="/":self.send((HERE/"index.html").read_bytes(),kind="text/html; charset=utf-8")
+        elif self.path=="/sample":
+            r=run(["node",str(ROOT/"problem1/demo_sample.mjs")])
+            if r.returncode:self.reply({"error":"sample generation failed"},500)
+            else:self.send(r.stdout,kind="image/png")
         elif self.path=="/example":self.reply({"trace":(ROOT/"problem2/fixtures/write_read.jsonl").read_text()})
         elif self.path=="/writeup":self.send((ROOT/"SOLUTIONS.md").read_bytes(),kind="text/plain; charset=utf-8")
         else:self.reply({"error":"not found"},404)
