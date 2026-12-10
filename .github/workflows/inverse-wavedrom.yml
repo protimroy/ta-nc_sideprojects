@@ -1,0 +1,32 @@
+name: Inverse WaveDrom CPU benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [finish/inverse-wavedrom]
+    paths:
+      - .github/workflows/inverse-wavedrom.yml
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problem1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-liberation
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: node inverse_search.mjs --selftest
+      - run: npm run benchmark -- 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inverse-benchmark
+          path: problem1/benchmark_results.json
+          if-no-files-found: ignore
