@@ -23,18 +23,33 @@ function fixture(seed){
 }
 const canonical=d=>JSON.stringify({signal:d.signal.map(r=>({name:r.name,wave:r.wave,data:r.data})),config:{hscale:d.config.hscale}});
 const results=[];
+function fieldMetrics(target,result){
+ const m={names:0,bus:0,waves:0,initialNames:0,initialBus:0,selectedNames:0,selectedBus:0,finalNames:0,finalBus:0,finalWaves:0,nameRecall:0,busRecall:0};
+ for(const [j,t] of target.signal.entries()){
+  m.names++;m.waves++;m.bus+=t.data.length;
+  for(const [k,d] of [["initial",result.initial],["selected",result.selected],["final",result.code]]){
+   if(d?.signal[j]?.name===t.name)m[k+"Names"]++;
+   m[k+"Bus"]+=t.data.filter((v,i)=>d?.signal[j]?.data?.[i]===v).length;
+  }
+  if(result.code?.signal[j]?.wave===t.wave)m.finalWaves++;
+  if(result.textAudit?.find(f=>f.kind==="name"&&f.row===j)?.candidates.includes(t.name))m.nameRecall++;
+  m.busRecall+=t.data.filter((v,i)=>result.textAudit?.find(f=>f.kind==="data"&&f.row===j&&f.index===i)?.candidates.includes(v)).length;
+ }
+ return m;
+}
 for(let i=0;i<n;i++){
  const seed=90001+i,target=fixture(seed);
  let record={seed};
  try{
   const image=await render(target),result=await invert(image,{budget:48});
-  record={seed,status:result.status,initialExact:!!result.initial&&canonical(result.initial)===canonical(target),exact:!!result.code&&canonical(result.code)===canonical(target),evaluated:result.evaluated,elapsedMs:result.elapsedMs,warnings:result.warnings,error:result.error,reference:target,prediction:result.code};
+  record={seed,status:result.status,initialExact:!!result.initial&&canonical(result.initial)===canonical(target),exact:!!result.code&&canonical(result.code)===canonical(target),evaluated:result.evaluated,elapsedMs:result.elapsedMs,warnings:result.warnings,error:result.error,reference:target,prediction:result.code,fields:fieldMetrics(target,result),textAudit:result.textAudit};
  }catch(e){record={seed,status:"error",exact:false,error:String(e)}}
  results.push(record);
- console.log(JSON.stringify({seed,status:record.status,exact:record.exact,initialExact:record.initialExact,elapsedMs:record.elapsedMs,error:record.error}));
+ console.log(JSON.stringify({seed,status:record.status,exact:record.exact,initialExact:record.initialExact,elapsedMs:record.elapsedMs,error:record.error,fields:record.fields}));
 }
 const summary={n,exact:results.filter(r=>r.exact).length,initialExact:results.filter(r=>r.initialExact).length,pixelMatched:results.filter(r=>r.status==="pixel_match_candidate").length,falsePixelMatch:results.filter(r=>r.status==="pixel_match_candidate"&&!r.exact).length,statuses:{}};
 for(const r of results)summary.statuses[r.status]=(summary.statuses[r.status]??0)+1;
+summary.fields={};for(const r of results)for(const [k,v] of Object.entries(r.fields??{}))summary.fields[k]=(summary.fields[k]??0)+v;
 writeFileSync("benchmark_results.json",JSON.stringify({summary,results},null,2)+"\n");
 console.log(JSON.stringify(summary));
 if(summary.exact/n<0.95 || summary.falsePixelMatch!==0 || summary.pixelMatched/n<0.95)process.exitCode=1;
