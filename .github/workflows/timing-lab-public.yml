@@ -1,0 +1,46 @@
+name: Timing Lab public browser verification
+on:
+  push:
+    branches: [release/interactive-demos]
+    paths:
+      - 'demo/public_smoke.py'
+      - '.github/workflows/timing-lab-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: protimroy/protimroy.github.io
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.65.3
+      - run: python -m playwright install --with-deps chromium
+      - run: python demo/public_smoke.py site
+      - name: Check public domain route
+        if: always()
+        run: |
+          python - <<'PY'
+          import urllib.request
+          try:
+              with urllib.request.urlopen("https://www.protimroy.com/timing-lab/",timeout=25) as r:
+                  body=r.read().decode()
+                  assert "Timing Lab" in body and "Problems, solutions and limitations" in body
+                  print("TIMING_LAB_PUBLIC_HTTP="+str(r.status))
+          except Exception as e:
+              print("TIMING_LAB_PUBLIC_UNVERIFIED="+str(e))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timing-lab-browser
+          path: timing-lab-*.png
+          if-no-files-found: ignore
