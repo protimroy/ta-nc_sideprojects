@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s problem2 -v
+      - name: Run 64-case black-box pin acceptance benchmark
+        run: python problem2/acceptance.py
       - name: Replay actual pin-level simulator CLI
         run: |
           python problem2/simulator.py --initialized problem2/fixtures/write_read.jsonl | tee trace_output.jsonl
