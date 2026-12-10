@@ -25,7 +25,7 @@ jobs:
       - run: node test_text_search.mjs
       - run: node inverse_search.mjs --selftest
       - run: node run_dynamic_geometry.mjs --selftest
-      - name: Diagnose bounded renderer-driven text expansion
+      - name: Diagnose joint identifier correction
         run: node diagnose_layout.mjs
       - run: npm run benchmark -- 3
       - uses: actions/upload-artifact@v4
